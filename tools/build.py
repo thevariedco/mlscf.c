@@ -115,6 +115,16 @@ def points(items):
         f'<div><span class="k">{E(k)}</span><h3>{E(t)}</h3><p>{E(b)}</p></div>' for k, t, b in items) + "</div>"
 
 
+def reel(items, pre):
+    """Rows that light up one at a time (see .reel in site.css and site.js)."""
+    rows = "".join(
+        f'<li{" class=\"on\"" if i == 0 else ""}><button type="button" id="{pre}-b{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="{pre}-d{i}">'
+        f'<span class="t">{E(t)}</span><span class="k">{E(k)}</span></button>'
+        f'<div class="d" id="{pre}-d{i}" role="region" aria-labelledby="{pre}-b{i}"><div><p>{E(b)}</p></div></div></li>'
+        for i, (k, t, b) in enumerate(items))
+    return f'<ul class="reel">{rows}</ul>\n<span class="reel-dot" aria-hidden="true"></span>'
+
+
 def steps(items, n=None, timeline=False):
     n = n or len(items)
     cls = "steps timeline" if timeline else "steps"
@@ -171,12 +181,7 @@ def home():
         ("The bar", "Fits your floor plan", "Two tables' worth of footprint, full espresso service. Discreet plumbing, and compact mobile power stations run the show."),
         ("Craft", "A decade of practice", "10+ years pulling shots, dialing grinders, whisking matcha. Nothing on our bar is something we're trying for the first time."),
     ]
-    rows = "".join(
-        f'<li{" class=\"on\"" if i == 0 else ""}><button type="button" id="reel-b{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="reel-d{i}">'
-        f'<span class="t">{E(t)}</span><span class="k">{E(k)}</span></button>'
-        f'<div class="d" id="reel-d{i}" role="region" aria-labelledby="reel-b{i}"><div><p>{E(b)}</p></div></div></li>'
-        for i, (k, t, b) in enumerate(corners))
-    s += band("green", f'<h2 class="statement long">Three things we don\'t cut corners on.</h2>\n<ul class="reel">{rows}</ul>\n<span class="reel-dot" aria-hidden="true"></span>', extra="corners")
+    s += band("green", '<h2 class="statement long">Three things we don\'t cut corners on.</h2>\n' + reel(corners, "corners"), extra="corners")
     s += band("cream", '<h2 class="statement long">Three steps, one bar, zero guesswork.</h2>\n' + steps([
         ("Tell us the details", "Headcount, hours, and whatever the venue is going to be weird about. A few sentences is plenty to start."),
         ("We build the bar", "A menu and a setup shaped to your room. We have portable equipment to fit all needs. Power and water management included."),
@@ -222,11 +227,11 @@ def catering():
   </div>
   {frame("bar-in-action.webp", "The Miles bar serving guests at an outdoor market", "r11", eager=True)}
 </div>""", extra="lead")
-    s += band("azure", '<h2 class="statement mid">Everything but the room.</h2>\n' + points([
+    s += band("azure", '<h2 class="statement mid">Everything but the room.</h2>\n' + reel([
         ("The bar", "Cart, machine, and everything on it", "Espresso setup, grinders, coolers, ice, cups, lids, napkins, sanitation and power. We arrive self-contained and haul it all back out."),
         ("The menu", "Built for your guest list", "Four to six drinks, chosen with you — one seasonal, something iced, a matcha, and a non-caffeinated option nobody feels stuck with."),
         ("The people", "Baristas who host", "One barista to 60 guests, two above that. They talk to your guests, not just to the machine."),
-    ]), id_="included")
+    ], "included"), id_="included", extra="corners")
     s += band("cream", '<h2 class="statement long">From first email to last cup.</h2>\n' + steps([
         ("Tell us the details", "Date, headcount, venue, whether you need custom branding and what the day actually looks like. If you don't know the numbers yet, guess — we'll adjust later."),
         ("We send a plan", "A drink list, a setup sketch, timing, and a flat number. One page, no add-on maze."),
