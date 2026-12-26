@@ -51,6 +51,46 @@
   window.addEventListener("resize", queue);
   queue();
 
+  /* ---------- corners reel ----------
+     One row is lit at a time. With a mouse, the row under the pointer lights
+     up and a small dot follows the pointer. On touch screens, the row nearest
+     the middle of the screen lights up as you scroll, and a tap picks a row. */
+  for (const reel of document.querySelectorAll(".reel")) {
+    const rows = [...reel.children];
+    const light = (li) => {
+      for (const r of rows) {
+        const on = r === li;
+        r.classList.toggle("on", on);
+        r.querySelector("button").setAttribute("aria-expanded", String(on));
+      }
+    };
+    for (const li of rows) {
+      const b = li.querySelector("button");
+      b.addEventListener("click", () => light(li));
+      b.addEventListener("focus", () => light(li));
+    }
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const band = reel.closest(".band");
+    const dot = band && band.querySelector(".reel-dot");
+    for (const li of rows) li.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") light(li); });
+    if (dot && !reduce) {
+      band.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = band.getBoundingClientRect();
+        dot.style.transform = `translate3d(${(e.clientX - r.left).toFixed(0)}px, ${(e.clientY - r.top).toFixed(0)}px, 0)`;
+        dot.classList.add("show");
+        dot.classList.toggle("over", !!e.target.closest(".reel li.on"));
+      });
+      band.addEventListener("pointerleave", () => dot.classList.remove("show"));
+    }
+    if (!fine && "IntersectionObserver" in window) {
+      const mid = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) light(e.target);
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      for (const li of rows) mid.observe(li);
+    }
+  }
+
   /* ---------- mobile nav ---------- */
   const nav = document.querySelector(".nav");
   const toggle = nav && nav.querySelector(".menu-toggle");

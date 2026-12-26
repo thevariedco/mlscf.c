@@ -166,11 +166,17 @@ def home():
     <a class="btn ghost" href="about.html">Read the whole story</a>
   </div>
 </div>""")
-    s += band("orange", '<h2 class="statement long">Three things we don\'t cut corners on.</h2>\n' + points([
+    corners = [
         ("Hospitality", "Hosts first, baristas second", "Eye contact, names remembered, the second cup offered before it's asked for. The drink lasts minutes, the experience is timeless."),
         ("The bar", "Fits your floor plan", "Two tables' worth of footprint, full espresso service. Discreet plumbing, and compact mobile power stations run the show."),
         ("Craft", "A decade of practice", "10+ years pulling shots, dialing grinders, whisking matcha. Nothing on our bar is something we're trying for the first time."),
-    ]))
+    ]
+    rows = "".join(
+        f'<li{" class=\"on\"" if i == 0 else ""}><button type="button" id="reel-b{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="reel-d{i}">'
+        f'<span class="t">{E(t)}</span><span class="k">{E(k)}</span></button>'
+        f'<div class="d" id="reel-d{i}" role="region" aria-labelledby="reel-b{i}"><div><p>{E(b)}</p></div></div></li>'
+        for i, (k, t, b) in enumerate(corners))
+    s += band("green", f'<h2 class="statement long">Three things we don\'t cut corners on.</h2>\n<ul class="reel">{rows}</ul>\n<span class="reel-dot" aria-hidden="true"></span>', extra="corners")
     s += band("cream", '<h2 class="statement long">Three steps, one bar, zero guesswork.</h2>\n' + steps([
         ("Tell us the details", "Headcount, hours, and whatever the venue is going to be weird about. A few sentences is plenty to start."),
         ("We build the bar", "A menu and a setup shaped to your room. We have portable equipment to fit all needs. Power and water management included."),
@@ -194,7 +200,7 @@ def home():
   </div>
   {quote_box(f"mailto:{EMAIL}?subject=Catering%20quote")}
 </div>""", id_="pricing")
-    s += band("green", f"""<h2 class="statement mid">Let's put a bar in your room.</h2>
+    s += band("orange", f"""<h2 class="statement mid">Let's put a bar in your room.</h2>
 <div class="split flip">
   <div class="stack">
     <p class="lede">Send us the date and the headcount. We'll come back with a menu, a setup, and a number.</p>
