@@ -33,7 +33,7 @@ def head(fname):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
-<meta name="claude:search" content="A redesign preview of the Miles Café &amp; Co. website, a mobile coffee and matcha catering bar. Each page is a stack of bold colored statement sections with oversized serif headlines that carry a layered, striped color extrusion and gentle parallax as you scroll. It works like a small business marketing site with home, catering, menu and about pages.">
+<meta name="claude:search" content="A redesign preview of the Miles Café &amp; Co. website, a mobile coffee and matcha catering bar. Each page is a stack of bold colored statement sections with oversized serif headlines, a layered hills-and-sun illustration at the top, and gentle parallax as you scroll. It works like a small business marketing site with home, catering, menu and about pages.">
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website">
@@ -138,9 +138,9 @@ def quote_box(mail_href):
 
 HILLS = """<div class="land" aria-hidden="true">
   <div class="sun" data-speed="-0.32"></div>
-  <svg class="l1" data-speed="0.26" viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#a43424" d="M0 118C220 38 430 62 640 152V300H0Z"/><path fill="#3f704b" d="M560 172C820 34 1120 18 1440 104V300H560Z"/></svg>
-  <svg class="l2" data-speed="0.17" viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#0d344b" d="M0 150C300 60 560 206 860 122S1300 36 1440 92V300H0Z"/></svg>
-  <svg class="l3" data-speed="0.09" viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#3394b0" d="M0 168C260 88 520 252 800 160S1260 70 1440 118V300H0Z"/><path fill="none" stroke="#7bcfcf" stroke-width="16" vector-effect="non-scaling-stroke" d="M0 214C280 142 540 282 820 204S1260 124 1440 172"/></svg>
+  <svg class="l1" data-speed="0.26" viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#e35d1e" d="M0 118C220 38 430 62 640 152V300H0Z"/><path fill="#3f704b" d="M560 172C820 34 1120 18 1440 104V300H560Z"/></svg>
+  <svg class="l2" data-speed="0.17" viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#ec8f4c" d="M0 150C300 60 560 206 860 122S1300 36 1440 92V300H0Z"/></svg>
+  <svg class="l3" data-speed="0.09" viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#3394b0" d="M0 168C260 88 520 252 800 160S1260 70 1440 118V300H0Z"/></svg>
   <svg class="l4" viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#023f57" d="M0 122C360 22 700 204 1080 92S1380 58 1440 70V300H0Z"/></svg>
 </div>"""
 

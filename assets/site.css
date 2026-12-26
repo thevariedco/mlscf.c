@@ -1,6 +1,6 @@
 /* Miles Café & Co. site styles.
    Built on the Miles Café design system: cream canvas, Giaza display,
-   Agrandir text, six hues sampled from the logo. */
+   Agrandir text, and the brand kit's five hues at full strength. */
 
 @font-face { font-family: "Giaza"; src: url("fonts/Giaza-Regular.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
 @font-face { font-family: "Agrandir"; src: url("fonts/Agrandir-Regular400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -97,8 +97,8 @@ a:hover { text-decoration-color: var(--orange); }
 .band.orange { background: var(--orange); color: var(--ink); }
 .band.teal { background: var(--teal); color: var(--ink); }
 .band.honey { background: var(--honey); color: var(--ink); }
-.band.azure { background: var(--azure); color: #f3efe4; }
-.band.green { background: var(--green); color: #f3efe4; }
+.band.azure { background: var(--azure); color: var(--cream); }
+.band.green { background: var(--green); color: var(--cream); }
 .band.orange p, .band.teal p, .band.honey p { color: #1a1a1a; }
 
 /* The statement: one oversized line per band, set in Giaza with a coded
@@ -121,7 +121,7 @@ a:hover { text-decoration-color: var(--orange); }
 
 .lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; max-width: 34em; }
 .note { font-size: 14px; color: var(--muted); }
-.on-dark .note { color: rgba(243, 239, 228, 0.72); }
+.on-dark .note { color: rgba(255, 250, 240, 0.78); }
 .band.orange .note, .band.teal .note, .band.honey .note { color: rgba(10, 10, 10, 0.72); }
 
 /* two-column body under a statement */
@@ -232,7 +232,7 @@ a:hover { text-decoration-color: var(--orange); }
 .land .sun {
   left: auto; right: 14%; width: clamp(150px, 22vw, 320px); aspect-ratio: 1; top: -12%;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--honey) 0 24%, var(--orange) 24% 44%, var(--rust) 44% 62%, var(--honey) 62% 78%, #f4b07a 78% 100%);
+  background: radial-gradient(circle, var(--honey) 0 34%, var(--orange) 34% 66%, var(--honey) 66% 100%);
 }
 .land .l1 { bottom: 0; height: 92%; }
 .land .l2 { bottom: 0; height: 70%; }
